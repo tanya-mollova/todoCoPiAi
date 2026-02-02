@@ -1,6 +1,5 @@
 import { Box, Typography, Paper, CircularProgress, Alert, Chip } from '@mui/material';
 import {
-  Schedule as PendingIcon,
   PlayArrow as InProgressIcon,
   CheckCircle as CompletedIcon,
 } from '@mui/icons-material';
@@ -8,7 +7,6 @@ import { useGetTasksQuery, useUpdateTaskMutation } from '../features/tasks/taskA
 import TaskCard from './TaskCard';
 
 const columns = [
-  { id: 'pending', title: 'Pending', color: '#ed6c02', icon: <PendingIcon /> },
   { id: 'in-progress', title: 'In Progress', color: '#0288d1', icon: <InProgressIcon /> },
   { id: 'completed', title: 'Completed', color: '#2e7d32', icon: <CompletedIcon /> },
 ];

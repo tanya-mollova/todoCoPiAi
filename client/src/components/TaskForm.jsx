@@ -13,6 +13,8 @@ import {
   MenuItem,
   Box,
   CircularProgress,
+  Typography,
+  Divider,
 } from '@mui/material';
 import { closeAddDialog, closeEditDialog } from '../features/ui/uiSlice';
 import {
@@ -22,9 +24,16 @@ import {
 } from '../features/tasks/taskApi';
 
 const initialFormState = {
+  name: '',
   title: '',
   description: '',
-  status: 'pending',
+  status: 'in-progress',
+  dueDate: '',
+};
+
+const formatDateTime = (dateString) => {
+  if (!dateString) return '';
+  return new Date(dateString).toLocaleString();
 };
 
 function TaskForm() {
@@ -46,9 +55,11 @@ function TaskForm() {
   useEffect(() => {
     if (isEditMode && taskData) {
       setFormData({
+        name: taskData.name || '',
         title: taskData.title || '',
         description: taskData.description || '',
         status: taskData.status || 'pending',
+        dueDate: taskData.dueDate ? taskData.dueDate.split('T')[0] : '',
       });
     } else if (isAddDialogOpen) {
       setFormData(initialFormState);
@@ -111,6 +122,22 @@ function TaskForm() {
             </Box>
           ) : (
             <Box sx={{ display: 'flex', flexDirection: 'column', gap: 2, mt: 1 }}>
+              <FormControl fullWidth>
+                <InputLabel>Name</InputLabel>
+                <Select
+                  name="name"
+                  value={formData.name}
+                  onChange={handleChange}
+                  label="Name"
+                >
+                  <MenuItem value="">None</MenuItem>
+                  <MenuItem value="Tanya">Tanya</MenuItem>
+                  <MenuItem value="Peter">Peter</MenuItem>
+                  <MenuItem value="Dani">Dani</MenuItem>
+                  <MenuItem value="Emi">Emi</MenuItem>
+                </Select>
+              </FormControl>
+
               <TextField
                 name="title"
                 label="Title"
@@ -119,7 +146,6 @@ function TaskForm() {
                 error={!!errors.title}
                 helperText={errors.title}
                 fullWidth
-                autoFocus
                 required
               />
 
@@ -133,6 +159,16 @@ function TaskForm() {
                 fullWidth
               />
 
+              <TextField
+                name="dueDate"
+                label="Due Date"
+                type="date"
+                value={formData.dueDate}
+                onChange={handleChange}
+                fullWidth
+                InputLabelProps={{ shrink: true }}
+              />
+
               <FormControl fullWidth>
                 <InputLabel>Status</InputLabel>
                 <Select
@@ -141,11 +177,24 @@ function TaskForm() {
                   onChange={handleChange}
                   label="Status"
                 >
-                  <MenuItem value="pending">Pending</MenuItem>
                   <MenuItem value="in-progress">In Progress</MenuItem>
                   <MenuItem value="completed">Completed</MenuItem>
                 </Select>
               </FormControl>
+
+              {isEditMode && taskData && (
+                <>
+                  <Divider sx={{ mt: 1 }} />
+                  <Box sx={{ display: 'flex', flexDirection: 'column', gap: 0.5 }}>
+                    <Typography variant="caption" color="text.secondary">
+                      Created: {formatDateTime(taskData.createdAt)}
+                    </Typography>
+                    <Typography variant="caption" color="text.secondary">
+                      Last Updated: {formatDateTime(taskData.updatedAt)}
+                    </Typography>
+                  </Box>
+                </>
+              )}
             </Box>
           )}
         </DialogContent>

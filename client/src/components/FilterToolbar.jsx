@@ -83,7 +83,6 @@ function FilterToolbar() {
             label="Status"
           >
             <MenuItem value="">All</MenuItem>
-            <MenuItem value="pending">Pending</MenuItem>
             <MenuItem value="in-progress">In Progress</MenuItem>
             <MenuItem value="completed">Completed</MenuItem>
           </Select>
@@ -99,6 +98,7 @@ function FilterToolbar() {
           >
             <MenuItem value="createdAt">Created Date</MenuItem>
             <MenuItem value="title">Title</MenuItem>
+            <MenuItem value="name">Name</MenuItem>
             <MenuItem value="status">Status</MenuItem>
           </Select>
         </FormControl>

@@ -2,6 +2,11 @@ import mongoose from 'mongoose';
 
 const taskSchema = new mongoose.Schema(
   {
+    name: {
+      type: String,
+      enum: ['Tanya', 'Peter', 'Dani', 'Emi', ''],
+      trim: true,
+    },
     title: {
       type: String,
       required: [true, 'Please add a task title'],
@@ -15,8 +20,8 @@ const taskSchema = new mongoose.Schema(
     },
     status: {
       type: String,
-      enum: ['pending', 'in-progress', 'completed'],
-      default: 'pending',
+      enum: ['in-progress', 'completed'],
+      default: 'in-progress',
     },
     priority: {
       type: String,

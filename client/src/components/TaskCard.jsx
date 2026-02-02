@@ -15,8 +15,9 @@ import {
   Edit as EditIcon,
   Delete as DeleteIcon,
   CheckCircle as CompletedIcon,
-  Schedule as PendingIcon,
   PlayArrow as InProgressIcon,
+  CalendarToday as CalendarIcon,
+  Person as PersonIcon,
 } from '@mui/icons-material';
 import { useState } from 'react';
 import { useDispatch } from 'react-redux';
@@ -24,7 +25,6 @@ import { useDeleteTaskMutation, useUpdateTaskMutation } from '../features/tasks/
 import { openEditDialog } from '../features/ui/uiSlice';
 
 const statusConfig = {
-  pending: { label: 'Pending', color: 'warning', icon: <PendingIcon fontSize="small" /> },
   'in-progress': { label: 'In Progress', color: 'info', icon: <InProgressIcon fontSize="small" /> },
   completed: { label: 'Completed', color: 'success', icon: <CompletedIcon fontSize="small" /> },
 };
@@ -60,7 +60,7 @@ function TaskCard({ task }) {
     await updateTask({ id: task._id, status: newStatus });
   };
 
-  const status = statusConfig[task.status] || statusConfig.pending;
+  const status = statusConfig[task.status] || statusConfig['in-progress'];
 
   return (
     <Card
@@ -78,6 +78,14 @@ function TaskCard({ task }) {
       <CardContent>
         <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
           <Box sx={{ flexGrow: 1, pr: 1 }}>
+            {task.name && (
+              <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.5, mb: 0.5 }}>
+                <PersonIcon fontSize="small" color="action" />
+                <Typography variant="caption" color="text.secondary">
+                  {task.name}
+                </Typography>
+              </Box>
+            )}
             <Typography
               variant="h6"
               sx={{
@@ -113,7 +121,7 @@ function TaskCard({ task }) {
           </IconButton>
         </Box>
 
-        <Box sx={{ mt: 2, display: 'flex', alignItems: 'center', gap: 1 }}>
+        <Box sx={{ mt: 2, display: 'flex', alignItems: 'center', gap: 1, flexWrap: 'wrap' }}>
           <Chip
             icon={status.icon}
             label={status.label}
@@ -121,6 +129,14 @@ function TaskCard({ task }) {
             color={status.color}
             variant="outlined"
           />
+          {task.dueDate && (
+            <Chip
+              icon={<CalendarIcon fontSize="small" />}
+              label={new Date(task.dueDate).toLocaleDateString()}
+              size="small"
+              variant="outlined"
+            />
+          )}
         </Box>
       </CardContent>
 
@@ -135,12 +151,6 @@ function TaskCard({ task }) {
             <EditIcon fontSize="small" />
           </ListItemIcon>
           <ListItemText>Edit</ListItemText>
-        </MenuItem>
-        <MenuItem onClick={() => handleStatusChange('pending')} disabled={task.status === 'pending'}>
-          <ListItemIcon>
-            <PendingIcon fontSize="small" />
-          </ListItemIcon>
-          <ListItemText>Mark Pending</ListItemText>
         </MenuItem>
         <MenuItem onClick={() => handleStatusChange('in-progress')} disabled={task.status === 'in-progress'}>
           <ListItemIcon>
